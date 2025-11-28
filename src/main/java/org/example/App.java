@@ -25,6 +25,8 @@
 
 package org.example;
 
+import HibernateProject.DB.DB_Connection;
+import HibernateProject.util.Employee;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -136,10 +138,28 @@ public class App {
                 case 5:
                     List<Student> list = session.createQuery("from Student", Student.class).list();
                     System.out.println("\n===== STUDENT LIST =====");
-                    list.forEach(s -> System.out.println(
-                            "ID: " + s.getId() + " Name: " + s.getName() + " Marks: " + s.getMarks()
-                    ));
-                    break;
+                    if(list.isEmpty()) {
+                        System.out.println("No Student Found!");
+                    }
+                    else {
+                        list.forEach(s -> System.out.println(
+                                "ID: " + s.getId() + " Name: " + s.getName() + " Marks: " + s.getMarks()
+                        ));
+                        System.out.println("\nAll Employees Fetched Successfully!");
+                    }
+//                Session s = DB_Connection.getSessionFactory().openSession();
+//                Transaction t = s.beginTransaction();
+//
+//                else {
+//                    System.out.println("\n------ Employee List ------");
+//                    for(Employee e : list) {
+//                        System.out.println("Employee Id      : " + e.getEmpid());
+//                        System.out.println("Employee Name    : " + e.getEmpname());
+//                        System.out.println("----------------------------");
+//                    }
+//                }
+//                System.out.println("\nAll Employees Fetched Successfully!");
+                break;
 
                 // ---------------- EXIT -------------------
                 case 6:
